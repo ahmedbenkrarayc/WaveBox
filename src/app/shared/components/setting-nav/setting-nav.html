@@ -1,0 +1,23 @@
+<section class="min-w-[100px] flex flex-row md:flex-col justify-center md:justify-start flex-wrap md:flex-nowrap gap-2 md:gap-0">
+    <button 
+        [class.font-[500]]="focused() == 'list'" 
+        class="block cursor-pointer text-[#2a2d3a] my-2 px-2 md:px-0 text-[13px] sm:text-[14px]"
+        (click)="navigate('list')"
+    >
+        Tracks
+    </button>
+    <button 
+        [class.font-[500]]="focused() == 'fav'" 
+        class="block cursor-pointer text-[#2a2d3a] my-2 px-2 md:px-0 text-[13px] sm:text-[14px]"
+        (click)="navigate('favorite')"
+    >
+        Favorite
+    </button>
+    <button 
+        [class.font-[500]]="focused() == 'create'" 
+        class="block cursor-pointer text-[#2a2d3a] my-2 px-2 md:px-0 text-[13px] sm:text-[14px]"
+        (click)="navigate('create')"
+    >
+        New track
+    </button>
+</section>
