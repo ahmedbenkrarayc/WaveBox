@@ -1,0 +1,170 @@
+<form
+  class="h-fit max-h-[400px] overflow-y-scroll px-2 sm:px-4"
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+>
+  <h1 class="text-[#2a2d3a] font-semibold mb-1 text-lg sm:text-xl">
+    Update Track
+  </h1>
+  
+  <p class="text-[#2a2d3a] mb-6 text-[13px] sm:text-[14px]">
+    Edit your track details. Leave files empty to keep current ones.
+  </p>
+
+  @if (errorMessage) {
+    <div class="mb-3 text-red-600 text-[12px] sm:text-[13px]">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="mb-3 text-green-600 text-[12px] sm:text-[13px]">
+      {{ successMessage }}
+    </div>
+  }
+
+  <div class="mb-2">
+    <label class="text-[#2a2d3a] text-[13px] sm:text-[14px] mb-1 block">
+      Track title <span class="text-red-500">*</span>
+    </label>
+
+    <input
+      type="text"
+      formControlName="title"
+      class="w-full text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-[10px] py-[6px] rounded-md outline-none"
+    />
+
+    @if (form.get('title')?.touched && form.get('title')?.errors) {
+      @if (form.get('title')?.errors?.['required']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">Title is required</div>
+      }
+      @if (form.get('title')?.errors?.['minlength']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">
+          Title must be at least 2 characters
+        </div>
+      }
+      @if (form.get('title')?.errors?.['maxlength']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">
+          Title cannot exceed 50 characters
+        </div>
+      }
+    }
+  </div>
+
+  <div class="mb-2">
+    <label class="text-[#2a2d3a] text-[13px] sm:text-[14px] mb-1 block">
+      Artist name <span class="text-red-500">*</span>
+    </label>
+
+    <input
+      type="text"
+      formControlName="artist"
+      class="w-full text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-[10px] py-[6px] rounded-md outline-none"
+    />
+
+    @if (form.get('artist')?.touched && form.get('artist')?.errors) {
+      @if (form.get('artist')?.errors?.['required']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">Artist is required</div>
+      }
+      @if (form.get('artist')?.errors?.['minlength']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">
+          Artist must be at least 3 characters
+        </div>
+      }
+    }
+  </div>
+
+  <div class="mb-2">
+    <label class="text-[#2a2d3a] text-[13px] sm:text-[14px] mb-1 block">
+      Image <span class="text-gray-500 text-[11px]">(Leave empty to keep current)</span>
+    </label>
+
+    <input
+      type="file"
+      accept=".png,.jpg,.jpeg,.gif"
+      (change)="onImageChange($event)"
+      class="w-full text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-[10px] py-[6px] rounded-md outline-none"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label class="text-[#2a2d3a] text-[13px] sm:text-[14px] mb-1 block">
+      Audio file <span class="text-gray-500 text-[11px]">(Leave empty to keep current)</span>
+    </label>
+
+    <input
+      type="file"
+      accept=".mp3,.wav,.ogg"
+      (change)="onAudioChange($event)"
+      class="w-full text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-[10px] py-[6px] rounded-md outline-none"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label class="text-[#2a2d3a] text-[13px] sm:text-[14px] mb-1 block">
+      Category <span class="text-red-500">*</span>
+    </label>
+
+    <input
+      type="text"
+      formControlName="category"
+      class="w-full text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-[10px] py-[6px] rounded-md outline-none"
+    />
+
+    @if (form.get('category')?.touched && form.get('category')?.errors) {
+      @if (form.get('category')?.errors?.['required']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">Category is required</div>
+      }
+      @if (form.get('category')?.errors?.['minlength']) {
+        <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">
+          Category must be at least 3 characters
+        </div>
+      }
+    }
+  </div>
+
+  <div class="mb-2">
+    <label class="text-[#2a2d3a] text-[13px] sm:text-[14px] mb-1 block">
+      Description
+    </label>
+
+    <textarea
+      formControlName="description"
+      class="w-full h-[100px] resize-none text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-[10px] py-[6px] rounded-md outline-none"
+    ></textarea>
+
+    @if (form.get('description')?.touched &&
+         form.get('description')?.errors?.['maxlength']) {
+      <div class="text-red-500 text-[11px] sm:text-[12px] mt-1">
+        Description cannot exceed 200 characters
+      </div>
+    }
+  </div>
+
+  <div class="mt-6 w-full sm:w-fit ml-auto pb-4 flex justify-center sm:justify-end gap-2">
+    <button
+      type="button"
+      (click)="cancelEdit()"
+      class="block cursor-pointer text-gray-700 bg-gray-200
+            hover:bg-gray-300
+            rounded-lg px-4 py-2 text-[13px] sm:text-[14px] w-full sm:w-auto"
+    >
+      Cancel
+    </button>
+    
+    <button
+      type="submit"
+      [disabled]="form.invalid || isLoading"
+      class="block cursor-pointer text-white bg-black
+            disabled:opacity-50 disabled:cursor-not-allowed
+            hover:ring-2 ring-[#0000008e]
+            rounded-lg px-4 py-2 text-[13px] sm:text-[14px] w-full sm:w-auto"
+    >
+      @if (isLoading) {
+        Updating...
+      } @else {
+        Update Track
+      }
+    </button>
+  </div>
+</form>
