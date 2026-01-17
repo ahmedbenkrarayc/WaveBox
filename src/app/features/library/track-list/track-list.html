@@ -1,0 +1,73 @@
+<section class="h-fit max-h-[400px] overflow-y-scroll px-2 sm:px-4">
+  <h1 class="text-[#2a2d3a] font-semibold mb-1 text-lg sm:text-xl lg:text-2xl">Your Tracks</h1>
+  <p class="text-[#2a2d3a] mb-6 text-[12px] sm:text-[13px] sm:text-[14px] leading-relaxed">
+    Browse and manage all your uploaded tracks. Search, filter, and play your music collection.
+    Click on any track to start playing.
+  </p>
+
+  <div class="mb-2 sm:mb-3">
+    <label class="text-[#2a2d3a] text-[12px] sm:text-[13px] sm:text-[14px] mb-1 block">
+      Search Tracks
+    </label>
+    <input
+      type="text"
+      placeholder="Search by title, artist, or category..."
+      class="w-full text-[12px] sm:text-[13px] sm:text-[14px] bg-[#fafafa] border border-[#e0e0e0] px-3 sm:px-[10px] py-2 sm:py-[6px] rounded-md outline-none"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+  </div>
+
+  @if (isLoading()) {
+    <div class="text-center py-8">
+      <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2a2d3a]"></div>
+      <p class="text-[#78787C] text-[12px] sm:text-[14px] mt-2">Loading tracks...</p>
+    </div>
+  }
+
+  @else {
+    <div class="space-y-3 sm:space-y-4">
+      @if (filteredTracks().length > 0) {
+        @for (track of filteredTracks(); track track.id) {
+          <div 
+            class="cursor-pointer bg-white w-full px-3 py-2 sm:py-2.5 rounded-lg flex justify-between gap-x-3 sm:gap-x-4 hover:bg-gray-50 transition-colors"
+            (click)="selectTrack(track)"
+            (contextmenu)="deleteTrack(track.id, track.title); $event.preventDefault()"
+            (dblclick)="editTrack(track)"
+          >
+            <div class="flex gap-x-2 sm:gap-x-3 min-w-0 flex-1">
+              <img 
+                class="block size-8 sm:size-10 md:size-12 object-cover rounded-md flex-shrink-0" 
+                [src]="track.imageUrl || 'https://via.placeholder.com/50'" 
+                [alt]="track.title"
+              >
+              <div class="min-w-0 flex-1">
+                <h1 class="font-[500] text-[13px] sm:text-sm md:text-base truncate leading-tight">{{ track.title }}</h1>
+                <p class="text-[10px] sm:text-[11px] md:text-[12px] font-[400] text-[#78787C] truncate leading-tight mt-0.5">
+                  {{ track.artist }} • {{ track.category }}
+                </p>
+              </div>
+            </div>
+            
+            <svg 
+              class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 flex-shrink-0" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path>
+            </svg>
+          </div>
+        }
+      } @else {
+        <div class="text-center py-8 text-[#78787C] text-[12px] sm:text-[14px]">
+          @if (search()) {
+            No tracks found matching "{{ search() }}"
+          } @else {
+            No tracks available. Upload some tracks to get started.
+          }
+        </div>
+      }
+    </div>
+  }
+</section>
