@@ -1,59 +1,155 @@
-# Wavebox
+# 🎵 MusicStream — Local Music Management & Player Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+## 📌 Project Overview
 
-## Development server
+**MusicStream** is a web application built with **Angular** that allows users to manage, organize, and play local music files.  
+The application relies on a clean Angular architecture using **services** with **RxJS** and/or **Signals** for reactive state management.
 
-To start a local development server, run:
+This project was developed in a pedagogical context with the goal of:
+- Applying modern Angular best practices
+- Managing local audio files on the client side
+- Building a maintainable and scalable frontend architecture
 
+---
+
+## 🧩 Core Features
+
+### 🎼 Track Management (CRUD)
+Each track includes:
+- Song title *(max 50 characters)*
+- Artist name
+- Optional description *(max 200 characters)*
+- Automatic creation date
+- Automatically calculated duration
+- Music category (Pop, Rock, Rap, etc.)
+- Optional cover image *(PNG, JPEG)*
+
+### 📚 Main Pages
+- **Library Page**
+  - Full list of tracks
+  - Search bar
+  - Category filters
+  - Drag & drop reordering
+- **Track Page**
+  - Detailed track view
+  - Dedicated audio playback
+
+### ▶️ Audio Player
+- Play / Pause
+- Next / Previous
+- Volume control
+- Progress bar
+- Implemented using **HTMLAudioElement**
+
+---
+
+## 🗂️ Data Management & Persistence
+
+### 🔐 Track Metadata
+- Managed using **json-server**
+- Acts as a local REST API mock
+
+### 💾 Audio Files & Images
+- Stored on the client using **IndexedDB**
+- Implemented with **Dexie.js**
+- Suitable for handling large files efficiently
+
+### 📏 Constraints
+- Maximum audio file size: **10 MB**
+- Supported audio formats:
+  - MP3
+  - WAV
+  - OGG
+- Supported image formats:
+  - PNG
+  - JPEG
+
+---
+
+## 🏗️ Architecture & Services
+
+### Main Services
+- **AudioPlayerService**
+  - States: `playing`, `paused`, `buffering`, `stopped`
+  - Controls: play, pause, next, previous, volume, progress
+  - Reactive state using `BehaviorSubject` or `Signals`
+
+- **TrackService**
+  - Full CRUD operations
+  - States: `loading`, `success`, `error`
+  - Communicates with `StorageService`
+
+- **StorageService**
+  - Unified persistence interface
+  - Handles read/write errors
+  - Abstracts storage logic (json-server / IndexedDB)
+
+---
+
+## 🧪 Validation & Error Handling
+
+- Reactive form validation
+- Character limits enforcement
+- Audio and image format validation
+- Upload and storage error handling
+- UI error messages based on application state
+
+---
+
+## 🛠️ Technical Stack
+
+- **Angular 17+**
+- **TypeScript**
+- **RxJS / Observables**
+- **Angular Signals**
+- **Reactive Forms**
+- **Lazy-loaded Routing**
+- **Dexie.js (IndexedDB)**
+- **json-server**
+- **Tailwind CSS / Bootstrap**
+- **Docker (bonus)**
+
+---
+
+## 🐳 Docker (Bonus)
+
+The project includes a **Docker** setup allowing:
+- Running the Angular application
+- Running `json-server`
+- Easy local setup without manual configuration
+
+> Docker images are used only for the development environment.
+
+---
+
+## 🚀 Installation & Running the Project
+
+### Prerequisites
+- Node.js
+- Docker & Docker Compose
+
+### Run with Docker
 ```bash
-ng serve
+docker-compose up --build
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Run without Docker
 ```bash
-ng generate component component-name
+npm install
+npm run start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
 ```bash
-ng generate --help
+npx json-server --watch db.json
 ```
 
-## Building
+---
 
-To build the project run:
+## ✅ Performance Criteria Met
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Fully functional CRUD operations
+- Clean Angular architecture
+- State management with RxJS / Signals
+- Lazy loading implemented
+- Complete validation & error handling
+- Code follows Angular & TypeScript standards
